@@ -27,14 +27,14 @@ for(let x=-2.1;x<=2.11;x+=.7)cube(scene,x,2.83,6.5,.035,.035,3.2,M.yellow);
 const world=new THREE.Group();scene.add(world);const segmentLength=24,segments=[];
 for(let i=0;i<12;i++){const g=new THREE.Group();g.position.z=-i*segmentLength-8;world.add(g);cube(g,-5.8,2,0,.35,4.2,segmentLength,M.dark);cube(g,5.8,2,0,.35,4.2,segmentLength,M.dark);cube(g,0,4.1,0,11.5,.35,segmentLength,M.dark);cube(g,0,-.15,0,11.5,.35,segmentLength,M.floor);cube(g,-.85,-.02,0,.12,.2,segmentLength,M.metal);cube(g,.85,-.02,0,.12,.2,segmentLength,M.metal);for(let z=-9;z<=9;z+=3){cube(g,0,-.22,z,2.4,.12,.18,M.metal);cube(g,0,3.88,z,1.2,.08,.25,M.metal)}for(let z=-9;z<=9;z+=8){cube(g,0,3.65,z,.45,.1,1.1,M.white);light(0,3.45,z,0xb9e8ff,1.25,12)}segments.push(g)}
 // station platform model placed ahead; it approaches with the tunnel
-const stationGroup=new THREE.Group();scene.add(stationGroup);stationGroup.position.set(0,0,-115);
+const stationGroup=new THREE.Group();scene.add(stationGroup);stationGroup.position.set(0,0,-520);
 cube(stationGroup,-4.1,.15,0,3.2,.3,48,M.floor);cube(stationGroup,-4.1,.38,0,3.25,.15,48,M.yellow);cube(stationGroup,-4.1,2.5,-23,3.1,4, .35,M.dark);
 for(let z=-19;z<22;z+=5){cube(stationGroup,-4.1,1.9,z,2.6,.08,.08,M.metal);cube(stationGroup,-4.1,3.7,z,.1,.1,.1,M.white);light(-4,3.3,z,0xffe9c2,.65,7)}
 // train progress and controls
 const stations=['ХОЛОДНАЯ ГОРА','ВОКЗАЛЬНАЯ','ЦЕНТРАЛЬНЫЙ РЫНОК','МАЙДАН КОНСТИТУЦИИ','АРХИТЕКТОРА БЕКЕТОВА','ЗАЩИТНИКОВ УКРАИНЫ'];let stationIndex=0,meters=0,speed=0,power=0,brake=0,doors=false,lights=true,started=false,last=performance.now(),toastTimer=0;
 const maxSpeed=72,stationGap=520;
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');toastTimer=2.8}
-function ui(){const v=Math.round(speed);$('#speed').textContent=v;$('#dialSpeed').textContent=v;$('#powerRead').textContent=Math.round(power*100)+'%';$('#brakeRead').textContent=Math.round(brake*100)+'%';$('#doorRead').textContent=doors?'ОТКРЫТЫ':'ЗАКРЫТЫ';$('#station').textContent='СТАНЦИЯ: '+stations[stationIndex];$('#nextStation').textContent='СЛЕДУЮЩАЯ: '+stations[(stationIndex+1)%stations.length];$('#distance').textContent='ДО СТАНЦИИ: '+Math.max(0,Math.round(stationGap-meters))+' м';$('#status').textContent=doors?'ПОСАДКА ПАССАЖИРОВ':speed<1?'СОСТАВ ОСТАНОВЛЕН':'СОСТАВ В ДВИЖЕНИИ'}
+function ui(){const v=Math.round(speed);$('#speed').textContent=v;$('#dialSpeed').textContent=v;$('#powerRead').textContent=Math.round(power*100)+'%';$('#brakeRead').textContent=Math.round(brake*100)+'%';$('#doorRead').textContent=doors?'ОТКРЫТЫ':'ЗАКРЫТЫ';$('#station').textContent='СТАНЦИЯ: '+stations[stationIndex];$('#nextStation').textContent='СЛЕДУЮЩАЯ: '+stations[(stationIndex+1)%stations.length];$('#distance').textContent='ДО СТАНЦИИ: '+Math.max(0,Math.round(-stationGroup.position.z))+' м';$('#status').textContent=doors?'ПОСАДКА ПАССАЖИРОВ':speed<1?'СОСТАВ ОСТАНОВЛЕН':'СОСТАВ В ДВИЖЕНИИ'}
 function setPower(v){if(!started)return;power=THREE.MathUtils.clamp(v,0,1);if(power>0){brake=0;doors=false}}
 function setBrake(v){if(!started)return;brake=THREE.MathUtils.clamp(v,0,1);if(brake>0)power=0}
 $('#startBtn').onclick=()=>{$('#startScreen').style.display='none';started=true;toast('ПОЕЗД ГОТОВ. ОТКРОЙТЕ ДВЕРИ ДЛЯ ПОСАДКИ');doors=true;ui()};
@@ -45,9 +45,10 @@ const hold=(id,fn)=>{const b=$(id);let active=false;b.addEventListener('pointerd
 hold('#throttleBtn',v=>setPower(v?1:0));hold('#brakeBtn',v=>setBrake(v?1:0));
 addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowUp'||e.key.toLowerCase()==='w')setPower(1);if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')setBrake(1);if(e.key.toLowerCase()==='e')$('#doorBtn').click()});
 addEventListener('keyup',e=>{if(e.key==='ArrowUp'||e.key.toLowerCase()==='w')setPower(0);if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')setBrake(0)});
-function update(dt){if(!started)return;const accel=power*2.25-brake*5.8-(speed>0?.12:0);speed=THREE.MathUtils.clamp(speed+accel*dt,0,maxSpeed);if(speed<.15)speed=0;meters+=speed/3.6*dt;const move=speed/3.6*dt;for(const g of segments){g.position.z+=move;if(g.position.z>segmentLength)g.position.z-=segmentLength*12}stationGroup.position.z+=move;if(stationGroup.position.z>16){stationGroup.position.z-=stationGap;stationIndex=(stationIndex+1)%stations.length;meters=0;toast('ПРИБЫТИЕ НА СТАНЦИЮ '+stations[stationIndex]);doors=false}
-if(stationGap-meters<125&&stationGap-meters>0&&speed>42)$('#status').textContent='ВНИМАНИЕ: СНИЗЬТЕ СКОРОСТЬ ПЕРЕД СТАНЦИЕЙ';
-if(stationGap-meters<=0&&speed<2){speed=0;doors=true;toast('СТАНЦИЯ. ДВЕРИ ОТКРЫТЫ. ПОСАДКА');stationGap=520;meters=0;stationIndex=(stationIndex+1)%stations.length}
+function update(dt){if(!started)return;const accel=power*2.25-brake*5.8-(speed>0?.12:0);speed=THREE.MathUtils.clamp(speed+accel*dt,0,maxSpeed);if(speed<.15)speed=0;meters+=speed/3.6*dt;const move=speed/3.6*dt;for(const g of segments){g.position.z+=move;if(g.position.z>segmentLength)g.position.z-=segmentLength*12}stationGroup.position.z+=move;
+if(-stationGroup.position.z<125&&stationGroup.position.z<0&&speed>42)$('#status').textContent='ВНИМАНИЕ: СНИЗЬТЕ СКОРОСТЬ ПЕРЕД СТАНЦИЕЙ';
+if(stationGroup.position.z>-8&&stationGroup.position.z<12&&speed<2&&!doors){speed=0;doors=true;toast('СТАНЦИЯ. ДВЕРИ ОТКРЫТЫ. ПОСАДКА');}
+if(stationGroup.position.z>16){stationGroup.position.z-=stationGap;stationIndex=(stationIndex+1)%stations.length;meters=0;doors=false;toast('СЛЕДУЮЩАЯ СТАНЦИЯ: '+stations[(stationIndex+1)%stations.length]);}
 if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('#toast').classList.remove('show')}ui()}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.05);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
