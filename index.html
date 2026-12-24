@@ -1,33 +1,20 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#080b10">
-  <title>ОБЪЕКТ 13 — Ночной протокол</title>
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b10">
+<title>ОБЪЕКТ 13 | Протокол изоляции</title>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id="game"></div>
-  <div id="vignette"></div>
-  <header class="topbar">
-    <div class="brand"><span class="dot"></span> ОБЪЕКТ 13 <small>СЕКТОР B</small></div>
-    <div class="status"><span id="objective">НАЙДИТЕ ПРЕДОХРАНИТЕЛИ: 0/3</span><span id="battery">БАТАРЕЯ 100%</span></div>
-  </header>
-  <section id="intro" class="panel">
-    <p class="eyebrow">АРХИВ №13 · ДОСТУП ОГРАНИЧЕН</p>
-    <h1>НОЧНОЙ<br>ПРОТОКОЛ</h1>
-    <p>Электропитание отключено. Найдите три предохранителя, запустите генератор и доберитесь до выхода.</p>
-    <button id="start">НАЧАТЬ СМЕНУ</button>
-    <small>На телефоне: левый круг — движение, правая часть экрана — обзор.</small>
-  </section>
-  <section id="message" class="message hidden"></section>
-  <div id="crosshair">+</div>
-  <div id="joystick" class="control"><div id="stick"></div></div>
-  <button id="flashlight" class="action">ФОНАРЬ <b>ВКЛ</b></button>
-  <button id="interact" class="action hidden">ИСПОЛЬЗОВАТЬ</button>
-  <div id="hint">ОБЪЕКТ 13 / СВЯЗЬ ОТСУТСТВУЕТ</div>
-  <div id="end" class="panel hidden"><p class="eyebrow">СЕАНС ЗАВЕРШЁН</p><h1 id="endTitle">ВЫХОД</h1><p id="endText"></p><button id="restart">ПОВТОРИТЬ</button></div>
-  <script type="module" src="./game.js"></script>
-</body>
-</html>
+<div id="game"></div><div id="vignette"></div><div id="grain"></div>
+<header class="topbar"><div class="brand"><i></i><span>ОБЪЕКТ 13</span><small>ЗОНА ИЗОЛЯЦИИ · УРОВЕНЬ B</small></div><div class="status"><span id="objective">НАЙДИТЕ ПРЕДОХРАНИТЕЛИ 0/3</span><span id="battery">ФОНАРЬ 100%</span></div></header>
+<section id="intro" class="panel"><p class="eyebrow">СЕКРЕТНЫЙ ОБЪЕКТ · 03:17</p><h1>ПРОТОКОЛ<br><em>ИЗОЛЯЦИИ</em></h1><p>Аварийное питание отключено. В комплексе зафиксировано движение. Восстановите питание и найдите выход. Не задерживайтесь.</p><button id="start">ВОЙТИ В КОМПЛЕКС</button><small>ПК: WASD + мышь · E — действие · Shift — бег<br>Телефон: левый джойстик — движение, правая часть — обзор.</small></section>
+<div id="message" class="message hidden"></div><div id="crosshair">+</div>
+<div id="joystick" class="control"><div id="stick"></div></div>
+<button id="flashlight" class="action">ФОНАРЬ <b>ВКЛ</b></button><button id="interact" class="action hidden">E · ВЗАИМОДЕЙСТВИЕ</button>
+<div id="hint">КАМЕРЫ НАБЛЮДЕНИЯ НЕ ОТВЕЧАЮТ</div>
+<section id="end" class="panel hidden"><p class="eyebrow">ОБЪЕКТ 13 · ОТЧЁТ СМЕНЫ</p><h1 id="endTitle">ВЫХОД</h1><p id="endText"></p><button id="restart">ПЕРЕЗАПУСТИТЬ</button></section>
+<script type="module" src="./game.js"></script>
+</body></html>
